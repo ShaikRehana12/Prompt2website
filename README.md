@@ -4,7 +4,6 @@
 > 🚀 **Turn a written project idea into a full generated software project.**  
 > Pick your tech stack, generate files via AI, inspect them in an interactive workspace, preview the live site safely, and export everything as a **ZIP**.
 
----
 
 ## 🌟 Key Features
 
@@ -33,13 +32,12 @@
                     ├── 🧠 AI Provider Integration
                     └── 🗄️ MySQL Persistence
 
-```
+
 
 1. The **Angular frontend** captures the user's prompt and chosen stack and sends them to the backend.
 2. The **Spring Boot backend** queries the configured AI provider and persists project records in **MySQL**.
 3. Returned files populate the workspace and render inside a **sandboxed `iframe**` preview.
 
----
 
 ## 🛠️ Technology Stack
 
@@ -54,7 +52,7 @@
 
 > 💡 **Flexible Output Stacks:** Generated projects aren't locked to Prompt2Website's own stack—for instance, a generated project can target **React**, **Node.js**, and **MongoDB**.
 
----
+
 
 ## 📁 Repository Layout
 
@@ -73,10 +71,6 @@ prompt2website/
     ├── 📄 package.json
     ├── 📄 angular.json
     └── 📂 src/
-
-```
-
----
 
 ## 📋 Prerequisites
 
@@ -198,8 +192,6 @@ Deployment targets are not pre-configured in this README. Before shipping to pro
 
 ```
 
-> **Note on Markdown & Fonts:** GitHub renders standard Markdown headings, blockquotes, tables, code blocks, and Unicode symbols/emojis cleanly—while keeping custom font styling out of the markdown source ensures crisp rendering across GitHub's light and dark themes and mobile/desktop views.
 
-<FollowUp label="Want a concise Quickstart badge header or API payload example for this README?" query="Add a Quickstart badge header and example request/response JSON for POST /api/projects/generate to this README."/>
 
 ```
