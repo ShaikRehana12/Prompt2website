@@ -1,0 +1,16 @@
+# Environment files and private keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tooling and build artifacts
+/.m2/
+/.vscode/
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/cache/
+**/coverage/

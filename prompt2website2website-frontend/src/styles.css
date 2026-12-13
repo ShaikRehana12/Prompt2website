@@ -1,0 +1,263 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Keep monospace strictly for file trees and code previews */
+code, pre, .file-tree {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+/* html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #f4f7fb;
+  color: #10233f;
+}
+
+body {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+} */
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+:where(button, a, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--accent, var(--blue, #1649a6));
+  outline-offset: 2px;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.brand-name {
+  font-family: "Manrope", "DM Sans", "Segoe UI", Arial, sans-serif;
+}
+
+.app-shell {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-muted: #edf3fa;
+  --page: #f5f8fc;
+  --text: #10233f;
+  --muted: #60728a;
+  --border: #d9e3ef;
+  --blue: #1649a6;
+  --blue-hover: #103b88;
+  --blue-soft: #e8f0ff;
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell.dark-theme {
+  --bg: #071326;
+  --surface: #0d1b2b;
+  --surface-muted: #11233c;
+  --page: #0c1626;
+  --text: #edf6ff;
+  --muted: #a1b5d1;
+  --border: rgba(168, 189, 222, 0.18);
+  --blue: #74a8ff;
+  --blue-hover: #a3c3ff;
+  --blue-soft: rgba(116, 168, 255, 0.14);
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px max(6%, calc((100% - 1180px) / 2));
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.app-shell.dark-theme .topbar {
+  background: rgba(7, 19, 38, 0.78);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #225fe0, #7a48d8);
+  color: #fff;
+  font-family: "Manrope", "DM Sans", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.brand-caption {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-link {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.theme-button {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-button:hover {
+  border-color: var(--blue);
+}
+
+.app-main {
+  min-height: calc(100vh - 180px);
+}
+
+.site-footer {
+  padding: 28px max(6%, calc((100% - 1180px) / 2)) 22px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.7fr) minmax(160px, 1fr);
+  gap: 30px 40px;
+  align-items: start;
+}
+
+.footer-description,
+.footer-links a,
+.footer-bottom {
+  color: var(--muted);
+}
+
+.footer-description {
+  max-width: 340px;
+  margin: 12px 0 0;
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+
+.footer-links h2 {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  color: var(--text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .brand-caption {
+    display: none;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

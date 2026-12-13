@@ -1,0 +1,188 @@
+<main class="workspace-shell">
+  @if (loading) {
+    <section class="workspace-state" role="status" aria-live="polite">
+      <span class="loading-mark" aria-hidden="true"></span>
+      <h1>Loading your workspace</h1>
+      <p>Retrieving your saved projects from the server.</p>
+    </section>
+  } @else if (loadError) {
+    <section class="workspace-state error-state" role="alert">
+      <span class="state-icon" aria-hidden="true">!</span>
+      <h1>Workspace unavailable</h1>
+      <p>{{ loadError }}</p>
+      <a routerLink="/dashboard" class="workspace-button secondary-button">Return to generator</a>
+    </section>
+  } @else if (selectedProject) {
+    <header class="workspace-header">
+      <div class="project-heading">
+        <span class="workspace-eyebrow">YOUR GENERATED WORKSPACE</span>
+        <h1>{{ selectedProject.title }}</h1>
+        <p>{{ selectedProject.prompt }}</p>
+      </div>
+
+      <div class="workspace-actions">
+        @if (projects.length > 1) {
+          <label class="project-picker">
+            <span>Project</span>
+            <select
+              [value]="selectedProject.id"
+              (change)="selectProject(projects[$any($event.target).selectedIndex])"
+            >
+              @for (project of projects; track project.id) {
+                <option [value]="project.id">{{ project.title }} · {{ project.frontend ?? 'Not specified' }}</option>
+              }
+            </select>
+          </label>
+        }
+        <button
+          type="button"
+          class="workspace-button primary-button"
+          [disabled]="!plan || zipDownloading || hasInvalidGeneratedFiles"
+          (click)="downloadZip()"
+        >{{ zipDownloading ? 'Preparing ZIP…' : 'Download ZIP' }}</button>
+      </div>
+
+      <div class="stack-summary" aria-label="Selected technology stack">
+        <div class="stack-chip">
+          <app-tech-logo class="tech-icon" [technology]="selectedProject.frontend ?? 'Not specified'"></app-tech-logo>
+          <span><small>FRONTEND</small><strong>{{ selectedProject.frontend ?? 'Not specified' }}</strong></span>
+        </div>
+        <div class="stack-chip">
+          <app-tech-logo class="tech-icon" [technology]="selectedProject.backend ?? 'Not specified'"></app-tech-logo>
+          <span><small>BACKEND</small><strong>{{ selectedProject.backend ?? 'Not specified' }}</strong></span>
+        </div>
+        <div class="stack-chip">
+          <app-tech-logo class="tech-icon" [technology]="selectedProject.database ?? 'Not specified'"></app-tech-logo>
+          <span><small>DATABASE</small><strong>{{ selectedProject.database ?? 'Not specified' }}</strong></span>
+        </div>
+      </div>
+    </header>
+
+    @if (zipDownloadError) {
+      <section class="workspace-message error-state" role="alert">{{ zipDownloadError }}</section>
+    }
+
+    @if (projectError) {
+      <section class="workspace-message error-state" role="alert">
+        <strong>Project files could not be opened</strong>
+        <p>{{ projectError }}</p>
+      </section>
+    }
+
+    <section class="workbench" aria-label="Generated project files and preview">
+      <aside class="file-explorer" aria-label="Generated file explorer">
+        <div class="pane-heading">
+          <span class="workspace-eyebrow">PROJECT FILES</span>
+          <span class="file-count">{{ plan?.files?.length ?? 0 }}</span>
+        </div>
+        @if (plan?.files?.length) {
+          <nav class="file-list" aria-label="Select a generated file">
+            @for (file of plan?.files; track file.path) {
+              <button
+                type="button"
+                class="file-entry"
+                [class.file-entry-selected]="selectedFile?.path === file.path"
+                [attr.aria-current]="selectedFile?.path === file.path ? 'page' : null"
+                (click)="selectFile(file)"
+                [title]="file.path"
+              >
+                <span class="file-glyph" aria-hidden="true">{{ file.path.endsWith('.json') ? '{ }' : '▤' }}</span>
+                <span class="file-path">{{ file.path }}</span>
+              </button>
+            }
+          </nav>
+        } @else if (projects.length > 0) {
+          <section class="workspace-state error-state" role="alert">
+            <span class="state-icon" aria-hidden="true">!</span>
+            <h1>Project not found</h1>
+            <p>This project is not in your account history. You can open another saved workspace.</p>
+            <a routerLink="/workspace" class="workspace-button secondary-button">Open a saved project</a>
+          </section>
+        } @else {
+          <p class="pane-empty">No generated files were saved for this project.</p>
+        }
+      </aside>
+
+      <section class="code-editor" aria-label="Generated source code">
+        <header class="editor-toolbar">
+          <div class="editor-file-name">
+            <span class="file-glyph" aria-hidden="true">▤</span>
+            <span>{{ selectedFile?.path || 'No file selected' }}</span>
+          </div>
+          <button
+            type="button"
+            class="workspace-button secondary-button copy-button"
+            [disabled]="!selectedFile?.content"
+            (click)="copyCode()"
+          >{{ copied ? 'Copied' : 'Copy file' }}</button>
+        </header>
+        @if (selectedFile) {
+          <pre class="code-content"><code>{{ selectedFile.content }}</code></pre>
+        } @else {
+          <div class="pane-empty editor-empty">Select a generated file to inspect its actual contents.</div>
+        }
+      </section>
+
+      <section class="preview-pane" aria-label="Generated application preview">
+        <header class="preview-toolbar">
+          <div>
+            <span class="preview-live-dot" aria-hidden="true"></span>
+            <strong>Prompt-specific preview</strong>
+          </div>
+          <span class="sandbox-label">SANDBOXED</span>
+        </header>
+        @if (safePreviewHtml) {
+          <iframe
+            [srcdoc]="safePreviewHtml"
+            sandbox="allow-scripts"
+            referrerpolicy="no-referrer"
+            title="Sandboxed preview generated for {{ selectedProject.title }}"
+          ></iframe>
+        } @else {
+          <div class="pane-empty preview-empty" role="status">
+            This project did not return preview HTML. No example or generic preview is substituted.
+          </div>
+        }
+      </section>
+    </section>
+
+    @if (plan?.apis?.length || databaseSchema || plan?.features?.length) {
+      <section class="project-details">
+        @if (plan?.features?.length) {
+          <article class="detail-card">
+            <span class="workspace-eyebrow">GENERATED FEATURES</span>
+            <ul>
+              @for (feature of plan?.features; track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+          </article>
+        }
+        @if (plan?.apis?.length) {
+          <article class="detail-card">
+            <span class="workspace-eyebrow">API CONTRACTS</span>
+            @for (api of plan?.apis; track api.endpoint) {
+              <div class="api-entry">
+                <code>{{ api.method }} {{ api.endpoint }}</code>
+                <p>{{ api.description }}</p>
+              </div>
+            }
+          </article>
+        }
+        @if (databaseSchema) {
+          <article class="detail-card">
+            <span class="workspace-eyebrow">{{ databaseSchemaLabel }}</span>
+            <pre class="schema-content">{{ databaseSchema }}</pre>
+          </article>
+        }
+      </section>
+    }
+  } @else {
+    <section class="workspace-state empty-state">
+      <span class="state-icon" aria-hidden="true">⌘</span>
+      <h1>No generated projects yet</h1>
+      <p>Create a project to see its real files and prompt-specific preview here.</p>
+      <a routerLink="/dashboard" class="workspace-button primary-button">Create a project</a>
+    </section>
+  }
+</main>

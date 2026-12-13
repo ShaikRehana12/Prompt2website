@@ -1,0 +1,127 @@
+<!-- Added Top Navigation Bar with Workspace Option -->
+<nav class="navbar" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid #e2e8f0; background: #ffffff;">
+  <div style="font-weight: 700; font-size: 18px; color: #0f172a;">Prompt2Website</div>
+  <div style="display: flex; gap: 16px; align-items: center;">
+    <a routerLink="/" style="text-decoration: none; color: #475569;">Home</a>
+    <a routerLink="/generator" style="text-decoration: none; color: #475569;">Generator</a>
+    <a routerLink="/workspace" style="text-decoration: none; padding: 6px 14px; border-radius: 8px; background: #ecfeff; color: #0e7490; font-weight: 600;">
+      Workspace
+    </a>
+  </div>
+</nav>
+
+<div class="container">
+  <h1>Prompt2Website</h1>
+
+  <form (ngSubmit)="submitProject()">
+    <div class="field">
+      <label>Title</label>
+      <input [(ngModel)]="form.title" name="title" required />
+    </div>
+
+    <div class="field">
+      <label>Prompt</label>
+      <textarea [(ngModel)]="form.prompt" name="prompt" rows="5" required></textarea>
+    </div>
+
+    <div class="field">
+      <label>Frontend</label>
+      <select [(ngModel)]="form.frontend" name="frontend">
+        <option value="Angular">Angular</option>
+        <option value="React">React</option>
+        <option value="Vue">Vue</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Backend</label>
+      <select [(ngModel)]="form.backend" name="backend">
+        <option value="Spring Boot">Spring Boot</option>
+        <option value="Node.js">Node.js</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Database</label>
+      <select [(ngModel)]="form.database" name="database">
+        <option value="MySQL">MySQL</option>
+        <option value="PostgreSQL">PostgreSQL</option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Generating...' : 'Generate Project' }}
+    </button>
+  </form>
+
+  <div *ngIf="result" class="result">
+    <h2>Generated Result</h2>
+    <p><strong>ID:</strong> {{ result.id }}</p>
+    <p><strong>Title:</strong> {{ result.title }}</p>
+    <p><strong>Frontend:</strong> {{ result.frontend }}</p>
+    <p><strong>Backend:</strong> {{ result.backend }}</p>
+    <p><strong>Database:</strong> {{ result.database }}</p>
+
+    <!-- Added: Workspace Action Bar (Architecture, Source Code, UI Preview, ZIP Download) -->
+    <div style="display: flex; gap: 10px; margin: 16px 0; flex-wrap: wrap;">
+      <button type="button" (click)="activeTab = 'architecture'">Architecture</button>
+      <button type="button" (click)="activeTab = 'code'">Source Code</button>
+      <button type="button" (click)="activeTab = 'preview'">UI Preview</button>
+      <button type="button" (click)="downloadZip()">Download ZIP</button>
+    </div>
+
+    <!-- Tab 1: Architecture (Folder Structure, APIs, Entities, DB Schema) -->
+    <div *ngIf="parsedPlan && (!activeTab || activeTab === 'architecture')">
+      <h3>Folder Structure</h3>
+      <ul>
+        <li *ngFor="let folder of parsedPlan.fileStructure">{{ folder }}</li>
+      </ul>
+
+      <h3>API Endpoints</h3>
+      <ul>
+        <li *ngFor="let api of parsedPlan.apis">
+          <strong>{{ api.method }}</strong> {{ api.endpoint }} - {{ api.description }}
+        </li>
+      </ul>
+
+      <h3>Entities</h3>
+      <div *ngFor="let entity of parsedPlan.entities">
+        <strong>{{ entity.name }}:</strong> {{ entity.fields?.join(', ') }}
+      </div>
+
+      <h3>Database Schema</h3>
+      <pre>{{ parsedPlan.databaseSchemaSql }}</pre>
+    </div>
+
+    <!-- Tab 2: Actual Source Code Files -->
+    <div *ngIf="parsedPlan && activeTab === 'code'">
+      <h3>Generated Files</h3>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+        <button type="button" *ngFor="let file of parsedPlan.files" (click)="selectedFile = file">
+          {{ file.path }}
+        </button>
+      </div>
+      <div *ngIf="selectedFile">
+        <p><strong>{{ selectedFile.path }}</strong></p>
+        <pre>{{ selectedFile.content }}</pre>
+      </div>
+    </div>
+
+    <!-- Tab 3: Live UI Preview -->
+    <div *ngIf="parsedPlan && activeTab === 'preview'">
+      <h3>Live UI Preview</h3>
+      <iframe
+        *ngIf="safePreviewHtml"
+        [srcdoc]="safePreviewHtml"
+        sandbox="allow-scripts"
+        style="width: 100%; height: 550px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;">
+      </iframe>
+    </div>
+
+    <!-- Existing Raw Plan Fallback (Kept intact) -->
+    <details style="margin-top: 16px;">
+      <summary>Raw JSON Plan</summary>
+      <pre>{{ result.generatedPlan }}</pre>
+    </details>
+  </div>
+</div>
