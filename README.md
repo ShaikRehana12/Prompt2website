@@ -1,60 +1,173 @@
 # ✨ Prompt2Website
 
-> 🚀 **Turn a written project idea into a full generated software project.**  
-> Pick your tech stack, generate files via AI, inspect them in an interactive workspace, preview the live site safely, and export everything as a **ZIP**.
+### AI-Assisted Full-Stack Project Scaffolding & Live Preview Platform
+
+**Prompt2Website** is a full-stack web application designed to turn
+**written project ideas into structured, multi-file software projects**.
+
+Users can pick their target frontend, backend, and database stack,
+generate project files via an AI provider, inspect generated code in an
+interactive workspace, preview live web output safely inside an
+isolated sandbox, and export the complete project as a **ZIP** archive.
 
 ---
 
-## 🌟 Key Features
+## 🎯 Project Overview
 
-- 🔐 **Account & Auth Flow** — User registration, email verification, and sign-in
-- 🤖 **AI-Powered Scaffolding** — Generate project files directly from a natural-language prompt
-- 🧩 **Stack Selection** — Choose frontend, backend, and database options tailored to your idea
-- 📚 **Saved Projects & History** — Revisit past generations and saved project states
-- 🗂️ **Interactive File Workspace** — Browse generated files and inspect their contents cleanly
-- 🛡️ **Sandboxed Live Preview** — Render generated website output inside an isolated `iframe`
-- 📦 **One-Click ZIP Export** — Download complete generated file sets effortlessly
-- 🌓 **Light & Dark Themes** — Switch themes seamlessly for comfortable viewing
+Prompt2Website streamlines project bootstrapping and rapid prototyping
+from prompt to downloadable codebase.
+
+### For Developers & Learners
+
+- Describe project ideas in plain natural language
+- Select target frontend, backend, and database stacks
+- Generate multi-file project structures via AI
+- Inspect generated files in an interactive workspace
+- Preview rendered web output inside a sandboxed `iframe`
+- Revisit past generations and saved project history
+- Export complete projects as `.zip` archives
+
+### For Account & Workspace Management
+
+- Register accounts, verify email, and sign in securely
+- Manage saved projects and generation history
+- Switch smoothly between light and dark themes
+- Configure AI provider and database settings cleanly
+- Handle validation and API errors reliably
+
+---
+
+## ✨ Key Features
+
+### 🧩 Project Generator & Stack Builder
+
+- **AI-Powered Scaffolding**
+  - Generate project files directly from a natural-language prompt
+  - Support flexible target stacks (e.g., React, Node.js, MongoDB, and more)
+  - Return a completed backend generation response cleanly
+
+- **Interactive File Workspace**
+  - Browse generated directory trees and files
+  - Inspect code contents clearly in the workspace
+  - Switch between light and dark viewing themes
+
+- **Sandboxed Live Preview**
+  - Render generated web output inside an isolated `iframe`
+  - Keep untrusted or generated preview code safely sandboxed
+
+- **One-Click ZIP Export**
+  - Package complete generated file sets using **JSZip**
+  - Download ready-to-use project archives effortlessly
+
+---
+
+### 🔐 Accounts & Saved History
+
+- User registration, email verification, and sign-in flow
+- Saved projects and generation history tracking
+- Protected API access and structured error handling
 
 > [!NOTE]
 > Generation returns a **completed backend response** rather than a live file stream. Availability depends on your configured AI provider and account limits.
 
 ---
 
-## 🏗️ System Architecture
+## 🔐 Authentication & Security
+
+Security practices across the platform include:
+
+- Account registration, email verification, and sign-in workflows
+- Authentication, **CSRF** protection, and **CORS** rules
+- Sandboxed `iframe` isolation for live previews
+- Environment-based secret management (`.env` and secrets excluded from Git)
+- Request validation and structured error responses
+- Prevention of sensitive tokens or credentials in client code
+
+### Platform Flow
 
 ```text
-🌐 Browser
-  └── 🖥️ Angular Frontend (http://localhost:4200)
-        └── 🔄 HTTP API Requests
-              └── ⚙️ Spring Boot Backend (http://localhost:8082)
-                    ├── 🔑 Authentication & Project APIs
-                    ├── 🧠 AI Provider Integration
-                    └── 🗄️ MySQL Persistence
+                    Prompt2Website
+                          │
+              ┌───────────┴───────────┐
+              │                       │
+         Workspace               Backend API
+              │                       │
+        ┌─────┴─────┐          ┌──────┴──────┐
+        │           │          │             │
+     Editor     Preview       Auth &       AI & MySQL
+               (iframe)      Projects     Persistence
 ```
 
-1. The **Angular frontend** captures the user's prompt and chosen stack and sends them to the backend.
-2. The **Spring Boot backend** queries the configured AI provider and persists project records in **MySQL**.
-3. Returned files populate the workspace and render inside a **sandboxed `iframe`** preview.
+---
+
+## 🏗️ System Architecture
+
+Prompt2Website follows a client-server full-stack architecture with an Angular frontend and a Spring Boot backend.
+
+```text
+┌─────────────────────────────┐
+│      Angular Frontend       │
+│   (http://localhost:4200)   │
+│                             │
+│ Prompt UI • Workspace • ZIP │
+└──────────────┬──────────────┘
+               │
+               │ HTTP / REST API
+               ▼
+┌─────────────────────────────┐
+│     Spring Boot Backend     │
+│   (http://localhost:8082)   │
+│                             │
+│ Auth & Project APIs         │
+│ AI Provider Integration     │
+│ MySQL Persistence           │
+└──────────────┬──────────────┘
+               │
+               ▼
+┌─────────────────────────────┐
+│      MySQL Database         │
+│                             │
+│ Users • Projects • History  │
+└─────────────────────────────┘
+```
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Layer | Technologies |
-| --- | --- |
-| **🎨 Frontend** | Angular, TypeScript |
-| **⚙️ Backend** | Java, Spring Boot, Maven |
-| **🗄️ Database** | MySQL |
-| **🧠 AI Generation** | OpenAI-compatible provider integration |
-| **🛡️ Live Preview** | Sandboxed `iframe` |
-| **📦 Project Export** | JSZip |
+### Frontend
 
-> 💡 **Flexible Output Stacks:** Generated projects aren't locked to Prompt2Website's own stack—for instance, a generated project can target **React**, **Node.js**, and **MongoDB**.
+- Angular
+- TypeScript
+- JSZip
+- Sandboxed `iframe` Preview
+- Light & Dark Theme Support
+
+### Backend
+
+- Java 25
+- Spring Boot
+- Apache Maven
+- REST APIs
+
+### Database
+
+- MySQL
+
+### AI Integration
+
+- OpenAI-compatible provider integration
+
+### Development & Testing Tools
+
+- Git & GitHub
+- VS Code
+- Postman
+- Maven & npm
 
 ---
 
-## 📁 Repository Layout
+## 📂 Repository Structure
 
 ```text
 prompt2website/
@@ -63,19 +176,67 @@ prompt2website/
 ├── 📂 prompt2website/                  # ⚙️ Spring Boot backend
 │   ├── 📄 pom.xml
 │   └── 📂 src/
-│       ├── main/
-│       │   ├── java/
-│       │   └── resources/
-│       └── test/
+│       ├── 📂 main/
+│       │   ├── 📂 java/
+│       │   └── 📂 resources/
+│       └── 📂 test/
 └── 📂 prompt2website2website-frontend/ # 🎨 Angular web application
     ├── 📄 package.json
     ├── 📄 angular.json
-    └── src/
+    └── 📂 src/
 ```
 
 ---
 
-## 📋 Prerequisites
+## 🔄 Project Generation Flow
+
+```text
+User Prompt & Stack Selection
+ │
+ ▼
+Angular Frontend (:4200)
+ │
+ ▼
+HTTP POST /api/projects/generate
+ │
+ ▼
+Spring Boot Backend (:8082)
+ │
+ ▼
+OpenAI-Compatible AI Provider
+ │
+ ▼
+Validation & MySQL Persistence
+ │
+ ▼
+Workspace Explorer & Sandboxed iframe Preview
+```
+
+---
+
+## 🧪 Build & Verification
+
+The backend and frontend can be built and verified independently:
+
+- **Backend tests:**
+  ```bash
+  cd prompt2website
+  mvn test
+  ```
+
+- **Frontend production build:**
+  ```bash
+  cd prompt2website2website-frontend
+  npm run build
+  ```
+
+- **Frontend tests:** Check the `scripts` section in `prompt2website2website-frontend/package.json` for your configured test command.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
 
 Make sure these tools and compatible versions are installed locally:
 
@@ -86,11 +247,19 @@ Make sure these tools and compatible versions are installed locally:
 
 ---
 
-## 🚀 Local Development
+### 1. Clone the Repository
 
-### 1️⃣ Configure Database & AI Provider
+```bash
+git clone [https://github.com/ShaikRehana12/prompt2website.git](https://github.com/ShaikRehana12/prompt2website.git)
 
-1. Open `prompt2website/src/main/resources/application.properties` and set your **MySQL** connection properties.
+cd prompt2website
+```
+
+---
+
+### 2. Configure Database & AI Provider
+
+1. Open `prompt2website/src/main/resources/application.properties` and configure your **MySQL** connection properties.
 2. Supply your AI provider API key via an untracked local environment variable or secret store:
 
 ```bash
@@ -99,16 +268,24 @@ OPENAI_API_KEY=<your-local-key>
 
 > ⚠️ **Never commit secrets:** Keep API keys, passwords, tokens, and local `.env` files out of version control. Verify the exact database and environment variable names expected by `application.properties`.
 
-### 2️⃣ Start the Backend (`:8082`)
+---
+
+### 3. Start the Backend (`:8082`)
 
 ```bash
 cd prompt2website
 mvn spring-boot:run
 ```
 
-By default, the backend runs on **`http://localhost:8082`**.
+By default, the backend runs on:
 
-### 3️⃣ Start the Frontend (`:4200`)
+```text
+http://localhost:8082
+```
+
+---
+
+### 4. Start the Frontend (`:4200`)
 
 In a separate terminal session:
 
@@ -118,70 +295,56 @@ npm install
 npx ng serve --port 4200
 ```
 
-Then open **http://localhost:4200** in your browser.
+The application will be available in your browser at:
+
+```text
+http://localhost:4200
+```
 
 > 🔗 If you change either port, update the corresponding frontend API service/configuration.
 
 ---
 
-## 🧪 Build & Tests
+## 💡 Technical Highlights
 
-- **Backend tests:**
+This project demonstrates practical experience with:
 
-```bash
-cd prompt2website
-mvn test
-```
-
-- **Frontend production build:**
-
-```bash
-cd prompt2website2website-frontend
-npm run build
-```
-
-- **Frontend tests:** Check the `scripts` section in `prompt2website2website-frontend/package.json` for your configured test command.
+- Full-stack application development with Angular and Spring Boot
+- REST API design and integration (`POST /api/projects/generate`)
+- AI provider orchestration and structured response handling
+- Relational persistence with MySQL
+- Interactive workspace inspection and sandboxed `iframe` previewing
+- Client-side ZIP archive generation with JSZip
+- Light/dark theme support and clean UI UX
+- Secret hygiene, CORS/CSRF awareness, and error handling
 
 ---
 
-## ⚡ Project Generation Flow
+## 📈 Future Enhancements
 
-1. ✍️ User writes a project prompt and selects target technologies.
-2. 📡 Angular sends the payload to the Spring Boot API.
-3. 🤖 Backend invokes the configured AI provider.
-4. ✅ Backend validates and persists the generated project.
-5. 👀 Frontend displays the generated files and live preview.
+Potential improvements for future versions include:
 
-**Generation Endpoint:**
-
-```http
-POST http://localhost:8082/api/projects/generate
-```
-
-> ❌ **Error Handling:** Failures can stem from provider outages, account quotas, bad configuration, malformed output, or runtime errors. Inspect backend logs and API error payloads—never treat a non-2xx HTTP response as a successful generation.
+- ⚡ Streaming file generation updates
+- 🧩 Additional preset templates and multi-stack blueprints
+- 🔍 In-workspace code search and file editing
+- ☁️ Cloud deployment configurations and containerization
+- 🧪 Expanded automated unit and integration test suites
+- 👥 Team collaboration and shared project workspaces
 
 ---
 
-## 🔒 Security Practices
+## 👩‍💻 Author
 
-- 🚫 Keep credentials, tokens, and `.env` files out of Git.
-- 🛡️ Maintain authentication, **CSRF** protection, and **CORS** rules.
-- 📦 Keep generated previews isolated inside the **sandboxed `iframe`**.
-- 🙈 Never log or expose API keys, passwords, tokens, or session cookies in client code.
+### Shaik Rehana
 
----
+**Java Full Stack Developer | Spring Boot | REST APIs | React.js | Angular | SQL**
 
-## 🌍 Deployment
+Passionate about building scalable applications, learning new
+technologies, solving technical problems, and contributing to
+full-stack development.
 
-Deployment targets are not pre-configured in this README. Before shipping to production:
+📧 Email: `shaikrehanaofficial12@gmail.com`
 
-- Choose hosting for the **Angular frontend**, **Spring Boot backend**, and **MySQL** database.
-- Configure production API URLs, database connection strings, and AI provider secrets using your platform's secret management service.
-- Never hardcode or commit production secrets.
+💼 LinkedIn: `https://www.linkedin.com/in/shaik-rehana-abb5892a4`
 
----
-
-## ✅ Pre-Commit Checklist
-
-- Confirm `.gitignore` excludes local environment files (`.env`), credentials, and build outputs (`target/`, `dist/`, `node_modules/`).
-- Stage `README.md` alongside your other reviewed changes before committing.
+🐙 GitHub: `https://github.com/ShaikRehana12`
